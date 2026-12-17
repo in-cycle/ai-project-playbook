@@ -45,4 +45,6 @@ foreach ($key in @('PROMPT','ZIP','POSTER','LICENSE')) {
 }
 $html = $html.Replace('%%PROMPT%%', $prompt).Replace('%%POSTER%%', $image).Replace('%%ZIP%%', $zip).Replace('%%LICENSE%%', $license)
 [IO.File]::WriteAllText((Join-Path $root 'guide.html'), $html)
-Write-Output 'Built guide.html'
+$pages = [IO.Directory]::CreateDirectory((Join-Path $root 'docs'))
+[IO.File]::WriteAllText((Join-Path $pages.FullName 'index.html'), $html)
+Write-Output 'Built guide.html and docs/index.html'

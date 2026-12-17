@@ -1,6 +1,6 @@
 # 和 AI 一起做项目
 
-**AI Project Playbook** · [五阶段文章](five-stages.md) · [初始化提示词](quick-start.md) · [协作模板](starter/AGENTS.md) · [分享长图](five-stages.png)
+**AI Project Playbook** · [在线互动手册](https://in-cycle.github.io/ai-project-playbook/) · [五阶段文章](five-stages.md) · [初始化提示词](quick-start.md) · [协作模板](starter/AGENTS.md) · [分享长图](five-stages.png)
 
 一开始，我说「把按钮移到右边」。后来，我问「我们的运营团队只有几个人，怎么支撑未来的业务？」从这五句话里，你可以挑一句最像自己今天遇到的问题，看看哪些判断适合交给 AI，哪些得自己拿主意。
 
@@ -21,7 +21,7 @@
 [看同一件事的五种问法](five-stages.md)
 
 <!-- repo-only -->
-想发给朋友？下载[离线互动手册](guide.html)后在浏览器打开，可切换两组例子、复制提示词、保存长图和下载模板。只需这一个 HTML 文件。
+想发给朋友？直接分享[在线互动手册](https://in-cycle.github.io/ai-project-playbook/)，就能切换两组例子、复制提示词、保存长图和下载模板。也可以下载[离线版](guide.html)，在浏览器中打开。
 
 <!-- /repo-only -->
 ## 第一次用，选一种方式
@@ -59,7 +59,7 @@
 
 欢迎通过 Issue 分享一个具体场景，尤其是 AI 理解错了什么、你改变了哪句话、怎么验证结果。请先去掉真实账号、客户信息、内部链接和密钥。
 
-维护离线版时，修改[网页模板](tools/guide.template.html)，用 PowerShell 7 运行 `pwsh -File tools/build.ps1` 生成 `guide.html`。修改五阶段示例时，同步核对文章、表格和[长图排版](tools/poster.html)。长图使用 540 像素宽的页面，按 2 倍像素密度截取整页。
+维护互动手册时，修改[网页模板](tools/guide.template.html)，用 PowerShell 7 运行 `pwsh -File tools/build.ps1` 同步生成离线文件 `guide.html` 和网站首页 `docs/index.html`。将两个文件随源文件一起提交到 `main`，GitHub Pages 会从 `docs/` 自动发布。修改五阶段示例时，同步核对文章、表格和[长图排版](tools/poster.html)。长图使用 540 像素宽的页面，按 2 倍像素密度截取整页。
 
 <!-- /repo-only -->
 ## 许可
