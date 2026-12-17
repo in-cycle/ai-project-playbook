@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>我和 AI 做产品的五个阶段 · 协作手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#192f31;font:16px/1.76 system-ui,"Microsoft YaHei",sans-serif}main{width:min(980px,90%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{font-size:14px;padding:24px 0;border-bottom:1px solid #c9d0ca}footer{border-top:1px solid #c9d0ca;border-bottom:0;color:#516462}.mark{display:inline-block;width:19px;height:16px;background:#15826b;box-shadow:-4px 4px #f4ba57;vertical-align:-1px;margin:0 10px 0 4px;border-radius:2px}.tag{color:#1b6e5f;font-size:13px;font-weight:650;letter-spacing:1px}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.04em;margin:4px 0 18px;line-height:1.28}h2{font-size:24px;margin:0 0 14px}h3{margin:8px 0;font-size:18px}p{margin:0 0 16px;color:#465b5b}.lead{max-width:670px;font-size:18px}.hero{padding:53px 0 34px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:26px 0 12px}a{color:#116450;text-underline-offset:4px}.cta,button{background:#115c50;color:white;font:inherit;font-weight:600;cursor:pointer;line-height:1.5;padding:12px 19px;border-radius:9px;border:1px solid #115c50;text-decoration:none}.cta{background:transparent;color:#115c50}button:hover,.cta:hover{background:#103f37;color:#fff}small{color:#516462;font-size:14px}.card{background:white;border:1px solid #d6ddd6;border-radius:16px;padding:clamp(18px,3.8vw,36px);margin-bottom:32px}.example{background:#133d39;color:white}.example p{color:#e2eeea}.example .tag{color:#97dec6}.sample{display:grid;grid-template-columns:1fr 30px 1.3fr;gap:16px;align-items:center;margin:24px 0}.sample div{padding:20px;border-radius:10px;background:#25514a}.sample div:last-child{background:#fcf1d6;color:#4b3316}.sample small{display:block;color:inherit;opacity:.86}.sample strong{font-size:21px}.sample span{text-align:center}.example p:last-child{margin:0}.grid{display:grid;gap:20px;grid-template-columns:repeat(3,1fr);margin:18px 0 24px}.grid div{border-top:2px solid #98b3aa;padding:10px 0}.row h2{margin:0}.row button{padding:7px 15px;font-size:14px}textarea{width:100%;margin:16px 0 8px;padding:18px;border:1px solid #c5d3cd;border-radius:9px;resize:vertical;min-height:250px;background:#fbfcfa;color:inherit;font:15px/1.8 system-ui,sans-serif}.msg{display:block;color:#12654d;font-size:14px}.msg:empty{display:none}:focus-visible{outline:3px solid #d08b25;outline-offset:3px}
+@media(max-width:680px){.hero{padding:30px 0 26px}.lead{font-size:16px}.sample,.grid{grid-template-columns:1fr;gap:6px}.sample span{transform:rotate(90deg)}.grid p{margin:0}.actions>*{width:100%;text-align:center}.row h2,h2{font-size:21px}.sample strong{font-size:19px}footer{display:block}header{padding:17px 0}}
+.intro{margin:28px 0;background:#0b3732;color:white;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:34px 5%}.intro span{display:block;color:#ffce69}.intro svg{width:24%;max-width:205px}.intro p{color:#ddf0e5;margin:0}.intro h1{line-height:1.13;font-weight:840}.switches{margin:20px 0;font-size:15px}.switches div{border-radius:11px;background:#e6ebe3;padding:4px;display:flex}.switches button{border:0;padding:9px 15px}.switches [aria-pressed=false]{background:transparent;color:#365752}.switches [aria-pressed=false]:hover{background:white}
+.levels article{display:grid;grid-template-columns:10% 1fr 24%;align-items:center;gap:16px;border-top:1px solid #c8d6ca;padding:20px 0}.index{display:grid;line-height:1.4;color:#06765d}.index b{font:bold 30px Arial;letter-spacing:-1px}.roles{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px;color:#425b56}.roles b{margin-right:8px;color:#066c56}.intro p,.levels h3,.take h2{text-wrap:balance}.levels h3{margin:0 0 5px;font-size:19px;line-height:1.5}.judge{display:grid;font-size:16px;font-weight:600;line-height:1.6;border-left:1px solid #ccd8ce;padding-left:22px}.judge small{font-size:13px;font-weight:400}.take{background:#ffdf98;padding:24px 5%;border-radius:15px;margin-top:8px}.take h2{margin-bottom:6px}.take p{margin:0;color:#363f30}
+@media(max-width:850px){.levels article{grid-template-columns:64px 1fr;gap:10px}.judge{grid-column:2;display:block;font-size:14px;padding:0;border:none;color:#116450}.judge small{margin-right:9px}.index{align-self:start}.roles{display:grid;gap:0}.intro{position:relative}.intro svg{position:absolute;top:24px;right:4%}.intro h1{font-size:clamp(23px,6.1vw,42px);line-height:1.3}.intro h1 span{font-size:1.35em}.intro p{font-size:15px}.switches button{padding:9px 10px;font-size:14px}.switches div{flex-wrap:wrap}.switches{gap:10px}.intro{margin:20px 0;padding:22px 5%}.levels h3{font-size:17px}.roles b{display:inline-block;width:20px}.take h2{font-size:19px}.take{padding:19px}.levels article{grid-template-columns:53px 1fr}.index strong{font-size:15px}}
+</style>
+<main>
+<header><b><i class="mark"></i>项目知识库与协作约定</b><span class="tag"><a href="#start">获取协作模板 ↓</a></span></header>
+<section class="intro">
+<div><h1>我和 AI 做产品的<span>五个阶段</span></h1>
+<p>我提的问题越来越抽象，AI 能参与的判断越来越多。</p></div>
+<svg aria-hidden="true" viewBox="0 0 170 150" fill="none">
+<g transform="translate(6 0)">
+<path d="M2 142V120H32V98H62V76H92V54H122V32H152V142Z" fill="#148971"/>
+<path d="M2 142V120H32V142Z" fill="#a4edca"/><path d="M32 98H62V142H32Z" fill="#75d9ac"/><path d="M62 76H92V142H62Z" fill="#49bd97"/><path d="M92 54H122V142H92Z" fill="#20a583"/>
+<path d="M8 86Q24 22 107 14M93 3L109 14L97 29" stroke="#ffce69" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M137 0q1 14 15 15-14 1-15 15-1-14-15-15 14-1 15-15" fill="#ffce69"/>
+<path d="M4 94L10 132L18 121L29 137L37 131L25 116L39 113Z" fill="#fffbed" stroke="#103e38" stroke-width="3" stroke-linejoin="round"/></g></svg>
+</section>
+<div class="row switches">
+<div role="group" aria-label="切换提问示例">
+<button type="button" aria-pressed="true">项目里的五句话</button><button type="button" aria-pressed="false">同一件事，五种问法</button>
+</div>
+<a href="data:image/png;base64,%%POSTER%%" download="five-stages.png">保存长图 ↓</a>
+</div>
+<div class="levels" aria-live="polite">
+<article>
+<div class="index"><b>01</b><strong>给指令</strong></div>
+<div><h3><span>把按钮移到右边，调整弹窗高度。</span><span hidden>把「申请复核」放到限制原因下方。</span></h3>
+<div class="roles"><span><b>你</b>产品经理 + UI 设计师</span><span><b>AI</b>开发工程师</span></div></div>
+<div class="judge"><small>交给 AI 的判断</small>怎么实现？</div>
+</article>
+<article>
+<div class="index"><b>02</b><strong>给目标</strong></div>
+<div><h3><span>优化一下固件管理页面。</span><span hidden>让用户打开限制通知，就知道发生了什么、下一步能做什么。</span></h3>
+<div class="roles"><span><b>你</b>产品经理</span><span><b>AI</b>UI 设计师 + 开发工程师</span></div></div>
+<div class="judge"><small>交给 AI 的判断</small>页面该怎么设计？</div>
+</article>
+<article>
+<div class="index"><b>03</b><strong>给任务</strong></div>
+<div><h3><span>调研工单系统，给出设计方案并实现。</span><span hidden>调研申诉流程，设计用户提交、客服核验和独立复核的完整路径，给出验收用例。</span></h3>
+<div class="roles"><span><b>你</b>产品负责人</span><span><b>AI</b>产品经理 + 设计师 + 开发工程师</span></div></div>
+<div class="judge"><small>交给 AI 的判断</small>完整流程该怎么做？</div>
+</article>
+<article>
+<div class="index"><b>04</b><strong>给场景</strong></div>
+<div><h3><span>用户被封禁后，如何联系到我们？</span><span hidden>用户看到账号受限，却不知道哪次操作有问题。他怎么找到对应记录，说明情况？</span></h3>
+<div class="roles"><span><b>你</b>业务负责人</span><span><b>AI</b>产品解决方案负责人</span></div></div>
+<div class="judge"><small>交给 AI 的判断</small>什么办法能解决用户的困难？</div>
+</article>
+<article>
+<div class="index"><b>05</b><strong>给约束</strong></div>
+<div><h3><span>我们的运营团队只有几个人，怎么支撑未来的业务？</span><span hidden>只有两名客服，夜间无人接听。哪些求助要支持自助提交，哪些可以等到次日？先给取舍和验证办法。</span></h3>
+<div class="roles"><span><b>你</b>决策者</span><span><b>AI</b>主动参与产品规划的合作伙伴</span></div></div>
+<div class="judge"><small>交给 AI 的判断</small>先做什么，暂缓什么？</div>
+</article>
+</div>
+<section class="take"><h2>到了第五阶段，我还是会回来挪那个按钮。</h2><p>比如，一个免费试用的账号，昵称旁边要不要有皇冠？如果皇冠表示当前能用的权益，就应该有。如果它表示已经付过钱，就不能给。图标只有十几个像素，背后却是我们想对用户说的那句话。</p></section>
+<section class="hero" id="start">
+<h2>让下一次合作接得上</h2>
+<p class="lead">换个会话，还要重新讲一遍项目吗？把业务背景、设计取舍和验收方法留在仓库里，让新同事和 AI 都能接着做。</p>
+<div class="actions"><button type="button" class="copy">复制初始化提示词</button><a class="cta" download="project-knowledge-kit.zip" href="data:application/zip;base64,%%ZIP%%">下载 Markdown 模板 ↓</a></div>
+<span role="status" class="msg"></span>
+<small>已有项目？把提示词发给能读取项目的 AI。想手动搭建？解压模板，按 README 合并已有文件。<a href="#prompt">先读提示词</a></small>
+</section>
+<section class="example card">
+<span class="tag">一个虚构的读书会案例</span>
+<h2>“我报名成功了，为什么没有座位？”</h2>
+<p>20 个座位已满，报名仍在继续。有人建议加个小钟。先想想，用户此刻最想知道什么？</p>
+<div class="sample"><div><small>原来的提示</small><strong>报名成功</strong><small>已收到你的报名信息</small></div><span aria-hidden="true">→</span><div><small>服务端确认处于候补时</small><strong>候补中，暂未获得座位</strong><small>在「我的报名」查看最新结果</small></div></div>
+<p>把“收到请求”和“确认席位”分开。把这条判断记在决策里，把“请求超时怎么办”写成验收案例。系统没有可靠排名，显示前面还有多少人就先留在需求池。</p>
+</section>
+<h2>明天换人接手，留下这三样</h2>
+<div class="grid"><div><h3>01　怎么合作</h3><p>AGENTS.md 约定什么时候先讨论，什么时候动手，完成后如何验证。</p></div><div><h3>02　去哪里查</h3><p>知识库按用户任务串起规则、实现和测试。已有文档保留在原处。</p></div><div><h3>03　为什么这么选</h3><p>用决策记录保存取舍，用反例防止误读，用需求池保留暂缓的理由。</p></div></div>
+<section class="card" id="prompt">
+<div class="row"><h2>初始化提示词</h2><button class="copy" type="button">复制全文</button></div>
+<span role="status" class="msg"></span>
+<textarea readonly aria-label="初始化提示词" rows="12">%%PROMPT%%</textarea>
+<small>只想先看看效果，可以在最后加一句「只给草案，不写文件」。模板约定不自动提交或发布。</small>
+</section>
+<details><summary>MIT License · 开源许可</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">%%LICENSE%%</pre></details>
+<footer>本页无需联网，提示词和模板均内置。分享前请保留空白模板，移除自己的项目资料。</footer>
+</main>
+<script>
+const modes=document.querySelectorAll('.switches button')
+modes.forEach((mode,i)=>mode.addEventListener('click',()=>{
+ modes.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+ document.querySelectorAll('.levels h3').forEach(line=>Array.from(line.children).forEach((el,j)=>el.hidden=i!==j))
+}))
+
+const box=document.querySelector('textarea')
+for(const button of document.querySelectorAll('.copy')){
+button.addEventListener('click',async()=>{
+let ok=false
+try{await navigator.clipboard.writeText(box.value);ok=true}catch{
+box.focus();box.select();try{ok=document.execCommand('copy')}catch{}
+}
+const msg=ok?'已复制。请粘贴到目标项目的 AI 会话中。':'请选中提示词并手动复制。'
+for(const item of document.querySelectorAll('.msg'))item.textContent=msg
+if(!ok)box.scrollIntoView({block:'center'})
+})
+}
+</script>
+</html>
