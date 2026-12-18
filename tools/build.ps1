@@ -89,5 +89,8 @@ $html = $html.Replace('%%REVIEW%%', $reviewJson).Replace('%%RULE%%', [Net.WebUti
 $html = $html.Replace('%%ASSESSMENT%%', $json).Replace('%%PROMPT%%', $prompt).Replace('%%POSTER%%', $image).Replace('%%ZIP%%', $zip).Replace('%%LICENSE%%', $license)
 [IO.File]::WriteAllText((Join-Path $root 'guide.html'), $html)
 $pages = [IO.Directory]::CreateDirectory((Join-Path $root 'docs'))
-[IO.File]::WriteAllText((Join-Path $pages.FullName 'index.html'), $html)
+# Keep the public site's verification tag out of the portable guide and starter kit.
+$verification = '<meta name="google-site-verification" content="0TpgiUwsYyvt5ZH1to2mGDwG7CP5A9rlmcRdo7G4jN0" />'
+$online = $html.Replace('<title>', "$verification`n<title>")
+[IO.File]::WriteAllText((Join-Path $pages.FullName 'index.html'), $online)
 Write-Output 'Built guide.html and docs/index.html'

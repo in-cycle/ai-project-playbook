@@ -11,7 +11,7 @@
 
 ## 搜索和流量
 
-- 在 Google Search Console 用网址前缀添加 `https://in-cycle.github.io/ai-project-playbook/`，选择 HTML 标记。将公开验证标签保留在网站首页头部，部署后验证所有权，再提交 `sitemap.xml`，用网址检查工具查看首页收录情况。
+- 在 Google Search Console 用网址前缀添加 `https://in-cycle.github.io/ai-project-playbook/`，选择 HTML 标记。构建脚本的 `$verification` 仅写入线上首页头部，请保留标签。部署后验证所有权，再提交 `sitemap.xml`，用网址检查工具查看首页收录情况。迁移到自己的站点时替换或清空该变量。
 - 仓库维护者可查看 [Insights → Traffic](https://github.com/in-cycle/ai-project-playbook/graphs/traffic)。这里记录仓库访问和克隆，无法据此计算手册网页阅读量或答题人数。
 - 网页不请求第三方统计服务，作答保存在当前页面内存。只在主动分享时生成公开网址，链接片段只含章节或结果编号。
 - 若迁移站点，同步更新页面 canonical、Open Graph、社交图片、结构化数据、站点地图和文档链接。分享链接与卡片地址从 canonical 读取。
