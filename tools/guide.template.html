@@ -3,12 +3,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>我和 AI 做产品的五个阶段 · 协作手册</title>
-<meta name="description" content="从挪一个按钮到共同规划产品，试试五种问法，评估 AI 的能力与授权边界，试用方案自审七问。可复制初始化提示词，下载 AGENTS.md 和项目知识库模板。">
+<title>我和 AI 做产品的五个阶段 · 人机协作自测与 AGENTS.md 模板</title>
+<meta name="description" content="从挪一个按钮到共同规划产品，做三道场景题，看看你习惯把哪些判断交给 AI。互动手册包含 AI 能力评估、授权边界、方案自审七问、AGENTS.md 和项目知识库模板。">
+<link rel="canonical" href="https://in-cycle.github.io/ai-project-playbook/">
+<meta name="referrer" content="no-referrer">
+<meta property="og:url" content="https://in-cycle.github.io/ai-project-playbook/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="AI Project Playbook">
 <meta property="og:type" content="website">
 <meta property="og:title" content="我和 AI 做产品的五个阶段">
-<meta property="og:description" content="用八项证据评估 AI 能独立完成哪些判断，用七问提前发现方案里的矛盾。">
-<meta property="og:image" content="https://raw.githubusercontent.com/in-cycle/ai-project-playbook/main/five-stages.png">
+<meta property="og:description" content="从挪一个按钮，到一起决定哪些事值得做。试试三个场景，你会把哪些判断交给 AI？">
+<meta property="og:image" content="https://in-cycle.github.io/ai-project-playbook/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="和 AI 一起做项目的五个阶段，从给指令到给约束">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://in-cycle.github.io/ai-project-playbook/cover.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"我和 AI 做产品的五个阶段","url":"https://in-cycle.github.io/ai-project-playbook/","inLanguage":"zh-CN","image":"https://in-cycle.github.io/ai-project-playbook/cover.png","isAccessibleForFree":true,"license":"https://github.com/in-cycle/ai-project-playbook/blob/main/LICENSE"}
+</script>
 <meta name="theme-color" content="#0b3732">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#192f31;font:16px/1.76 system-ui,"Microsoft YaHei",sans-serif}main{width:min(980px,90%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,footer{font-size:14px;padding:24px 0;border-bottom:1px solid #c9d0ca}footer{border-top:1px solid #c9d0ca;border-bottom:0;color:#516462}.mark{display:inline-block;width:19px;height:16px;background:#15826b;box-shadow:-4px 4px #f4ba57;vertical-align:-1px;margin:0 10px 0 4px;border-radius:2px}.tag{color:#1b6e5f;font-size:13px;font-weight:650;letter-spacing:1px}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.04em;margin:4px 0 18px;line-height:1.28}h2{font-size:24px;margin:0 0 14px}h3{margin:8px 0;font-size:18px}p{margin:0 0 16px;color:#465b5b}.lead{max-width:670px;font-size:18px}.hero{padding:53px 0 34px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:26px 0 12px}a{color:#116450;text-underline-offset:4px}.cta,button{background:#115c50;color:white;font:inherit;font-weight:600;cursor:pointer;line-height:1.5;padding:12px 19px;border-radius:9px;border:1px solid #115c50;text-decoration:none}.cta{background:transparent;color:#115c50}button:hover,.cta:hover{background:#103f37;color:#fff}small{color:#516462;font-size:14px}.card{background:white;border:1px solid #d6ddd6;border-radius:16px;padding:clamp(18px,3.8vw,36px);margin-bottom:32px}.example{background:#133d39;color:white}.example p{color:#e2eeea}.example .tag{color:#97dec6}.sample{display:grid;grid-template-columns:1fr 30px 1.3fr;gap:16px;align-items:center;margin:24px 0}.sample div{padding:20px;border-radius:10px;background:#25514a}.sample div:last-child{background:#fcf1d6;color:#4b3316}.sample small{display:block;color:inherit;opacity:.86}.sample strong{font-size:21px}.sample span{text-align:center}.example p:last-child{margin:0}.grid{display:grid;gap:20px;grid-template-columns:repeat(3,1fr);margin:18px 0 24px}.grid div{border-top:2px solid #98b3aa;padding:10px 0}.row h2{margin:0}.row button{padding:7px 15px;font-size:14px}textarea{width:100%;margin:16px 0 8px;padding:18px;border:1px solid #c5d3cd;border-radius:9px;resize:vertical;min-height:250px;background:#fbfcfa;color:inherit;font:15px/1.8 system-ui,sans-serif}.msg{display:block;color:#12654d;font-size:14px}.msg:empty{display:none}:focus-visible{outline:3px solid #d08b25;outline-offset:3px}
@@ -49,12 +62,67 @@ header nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .review-case>div{padding:16px}
 .review-actions button{width:100%}
 }
+.intro .jump{display:inline-block;margin-top:20px;background:#ffce69;color:#0b3732;font-weight:700;font-size:15px;text-decoration:none;padding:9px 16px;border-radius:9px}
+.jump:hover{background:#ffdf98}
+.share,.verdict .share{background:transparent;color:#116450;border:1px solid #b1c9bf;font-size:14px;padding:7px 12px;width:auto;margin:0}
+.share:hover{background:#e5ebe3;color:#0b3732}
+.verdict .share{margin-top:8px;color:white;width:100%;border-color:#5c8881}
+.verdict .share:hover{color:#103e38}
+.section-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px}
+.section-links .share{margin-left:auto}
+#quiz{scroll-margin:14px}
+#quiz .card{padding:clamp(16px,3vw,28px)}
+#quiz fieldset{padding:0;border:none;margin:0;min-width:0}
+#quiz legend{padding:0;font-size:clamp(17px,2.4vw,21px);line-height:1.55;font-weight:700;margin-bottom:16px}
+.choice{display:flex;align-items:center;gap:12px;padding:11px 15px;border-radius:10px;border:1px solid #d6ddd6;cursor:pointer;line-height:1.55}
+.choice+.choice{margin-top:8px}
+.choice:hover{background:#f4f8f3}
+.choice:has(:checked){background:#e2f4ed;border-color:#11705b;color:#0b4b3b}
+.choice input{margin:0;accent-color:#115c50;width:17px;height:17px;flex:none}
+#quiz button:disabled{background:#e7ebe7;border-color:transparent;color:#60716c;cursor:default}
+#quiz .row{margin-bottom:0}
+#quiz footer{padding:16px 0 0;margin-top:18px;display:flex}
+.steps{display:flex;gap:5px;width:92px}
+.steps i{background:#dce7df;height:5px;flex:1;border-radius:4px}
+.steps i.active{background:#16826a}
+.outcome{border-radius:16px;background:#103e38;color:white;padding:clamp(20px,4vw,38px);margin:24px 0}
+.outcome h2{color:#ffdf98;margin:8px 0 12px}
+.outcome p,.outcome a,.outcome small{color:#e2f2eb}
+.outcome .tag{color:#9fe0c6}
+.outcome button{border:1px solid #78a99c;background:transparent;color:white;font-size:15px;margin:0}
+.outcome button:first-child{background:#ffdf98;color:#103e38;border-color:transparent}
+.outcome button:hover{background:white;color:#103e38}
+.outcome .actions{margin:20px 0 12px}
+.outcome summary{color:#e2f2eb;cursor:pointer}
+.outcome details{border-top:1px solid #49756a;padding-top:12px}
+.outcome ol{padding-left:22px}
+#share-notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173932;color:white;padding:10px 18px;border-radius:10px;box-shadow:0 3px 14px #0002;z-index:2;width:max-content;max-width:90%}
+#share-notice:empty{display:none}
+dialog{border:none;border-radius:16px;padding:24px;width:min(460px,92%);color:inherit}
+dialog::backdrop{background:#0b37328c}
+dialog input{width:100%;padding:10px;margin:12px 0 18px;font:inherit}
+@media(max-width:850px){
+ header nav{order:1;width:100%;justify-content:space-between;gap:6px;letter-spacing:0;font-size:clamp(12px,3.4vw,14px)}
+ header .share{font-size:13px;padding:6px 10px}
+}
+@media(max-width:680px){
+ .choice{padding:11px;font-size:15px}
+ #quiz footer small{font-size:12px}
+ #quiz footer button{padding:9px;font-size:14px}
+ .outcome,.card{scroll-margin:14px}
+ #quiz footer{gap:6px}
+ .section-links{gap:8px}
+ .section-links .share{padding:6px 9px;font-size:13px}
+ .outcome .actions{gap:8px}
+}
 </style>
 <main>
-<header><b><i class="mark"></i>项目知识库与协作约定</b><nav class="tag"><a href="#assessment">评估授权边界</a><a href="#self-review">方案自审七问</a><a href="#start">获取协作模板 ↓</a></nav></header>
-<section class="intro">
+<header><b><i class="mark"></i>和 AI 一起做项目</b><nav class="tag"><a href="#quiz">协作自测</a><a href="#assessment">授权评估</a><a href="#self-review">自审七问</a><a href="#start">协作模板</a></nav><button class="share" data-link="">分享手册</button></header>
+<aside id="shared" class="outcome" hidden></aside>
+<section class="intro" id="stages">
 <div><h1>我和 AI 做产品的<span>五个阶段</span></h1>
-<p>我提的问题越来越抽象，AI 能参与的判断越来越多。</p></div>
+<p>我提的问题越来越抽象，AI 能参与的判断越来越多。</p>
+<a href="#quiz" class="jump">试试我的协作方式　→</a></div>
 <svg aria-hidden="true" viewBox="0 0 170 150" fill="none">
 <g transform="translate(6 0)">
 <path d="M2 142V120H32V98H62V76H92V54H122V32H152V142Z" fill="#148971"/>
@@ -67,7 +135,7 @@ header nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 <div role="group" aria-label="切换提问示例">
 <button type="button" aria-pressed="true">项目里的五句话</button><button type="button" aria-pressed="false">同一件事，五种问法</button>
 </div>
-<a href="data:image/png;base64,%%POSTER%%" download="five-stages.png">保存长图 ↓</a>
+<span class="section-links"><a href="data:image/png;base64,%%POSTER%%" download="five-stages.png">保存长图 ↓</a><button class="share" data-link="stages">分享五阶段</button></span>
 </div>
 <div class="levels" aria-live="polite">
 <article>
@@ -102,8 +170,19 @@ header nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 </article>
 </div>
 <section class="take"><h2>到了第五阶段，我还是会回来挪那个按钮。</h2><p>比如，一个免费试用的账号，昵称旁边要不要有皇冠？如果皇冠表示当前能用的权益，就应该有。如果它表示已经付过钱，就不能给。图标只有十几个像素，背后却是我们想对用户说的那句话。</p></section>
+<section class="assessment" id="quiz" aria-labelledby="quiz-title">
+<div class="section-links"><span class="tag">协作方式自测 · 三个场景</span><button class="share" data-link="quiz">分享自测</button></div>
+<h2 id="quiz-title">换作你，会怎么跟 AI 说？</h2>
+<p class="lead">想想最近一次合作，选最像你平时说的话。看看哪些事你习惯自己决定，哪些会交给 AI。</p>
+<div class="card" id="quiz-body">
+<div class="row"><span id="quiz-progress" class="tag"></span><span class="steps" aria-hidden="true"><i></i><i></i><i></i></span></div>
+<fieldset><legend id="scenario" tabindex="-1"></legend><div id="choices"></div></fieldset>
+<footer><button class="reset" id="back">上一题</button><small>仅在本页作答</small><button id="forward" disabled>下一题 →</button></footer>
+</div>
+<div class="outcome" id="quiz-result" tabindex="-1" hidden></div>
+</section>
 <section class="assessment" id="assessment" aria-labelledby="assessment-title">
-<span class="tag">AI 能力评估与授权边界</span>
+<div class="section-links"><span class="tag">AI 能力评估与授权边界</span><button class="share" data-link="assessment">分享评估</button></div>
 <h2 id="assessment-title">这次，可以把哪一步交给 AI？</h2>
 <p class="lead">选一件刚做过的事，换个条件再试一次。只评这类任务，换个项目可以重来。</p>
 <small>缺少证据选「没测过」，你补了关键判断选「要提醒」，两次都通过核验再选「能独立」。选择只留在本页。</small>
@@ -121,6 +200,7 @@ header nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 <p class="next" id="next"></p>
 </div>
 <button type="button" id="copy-boundary">复制本次协作约定</button>
+<button type="button" class="share" id="share-boundary" hidden>只分享分工结论</button>
 <small role="status" id="copied"></small>
 <textarea hidden readonly id="manual" aria-label="本次协作约定"></textarea>
 </div>
@@ -132,7 +212,7 @@ header nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 <details><summary>还没测过？试试这五种追问</summary><ol id="probes"></ol></details>
 </section>
 <section class="assessment" id="self-review" aria-labelledby="review-title">
-<span class="tag">方案自审 · 七问</span>
+<div class="section-links"><span class="tag">方案自审 · 七问</span><button class="share" data-link="self-review">分享七问</button></div>
 <h2 id="review-title">哪些疑问，AI 能先想到？</h2>
 <p class="lead">「用户受限后要申诉，做一套免登录的邮件系统吧。」<br>假设社区有两名客服，已有站内工单和客服电话。选一问，看看建议会怎么变。</p>
 <div class="review-layout">
@@ -158,7 +238,7 @@ header nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 <small class="review-note">复盘时问一句，你后来提出的关键质疑，有哪些是 AI 用当时的资料就能发现的？</small>
 </section>
 <section class="hero" id="start">
-<h2>让下一次合作接得上</h2>
+<div class="row"><h2>让下一次合作接得上</h2><button class="share" data-link="start">分享模板</button></div>
 <p class="lead">换个会话，还要重新讲一遍项目吗？把业务背景、设计取舍和验收方法留在仓库里，让新同事和 AI 都能接着做。</p>
 <div class="actions"><button type="button" class="copy">复制初始化提示词</button><a class="cta" download="project-knowledge-kit.zip" href="data:application/zip;base64,%%ZIP%%">下载 Markdown 模板 ↓</a></div>
 <span role="status" class="msg"></span>
@@ -180,10 +260,12 @@ header nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 <small>只想先看看效果，可以在最后加一句「只给草案，不写文件」。模板约定不自动提交或发布。</small>
 </section>
 <details><summary>MIT License · 开源许可</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">%%LICENSE%%</pre></details>
-<footer>本页无需联网，提示词和模板均内置。分享前请保留空白模板，移除自己的项目资料。</footer>
+<footer><span>可离线使用，答题不上传。分享链接指向公开手册。</span><a href="https://github.com/in-cycle/ai-project-playbook">在 GitHub 上查看源码 ↗</a></footer>
+<span id="share-notice" role="status"></span>
+<dialog id="share-dialog" aria-label="复制分享链接"><label>复制链接，发给朋友<input readonly id="share-url"></label><form method="dialog"><button>完成</button></form></dialog>
 </main>
 <script>
-const modes=document.querySelectorAll('.switches button')
+const modes=document.querySelectorAll('.switches [role=group] button')
 modes.forEach((mode,i)=>mode.addEventListener('click',()=>{
  modes.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
  document.querySelectorAll('.levels h3').forEach(line=>Array.from(line.children).forEach((el,j)=>el.hidden=i!==j))
@@ -273,6 +355,8 @@ function evaluate(){
  byId('result').dataset.paused=String(paused)
  byId('result-tag').textContent=tested===skills.length&&!paused?'复盘参考 · 独立完成 '+score+' / 100 分':'本次分工建议'
  byId('stage').textContent=title
+ byId('share-boundary').hidden=paused||!count
+ byId('share-boundary').dataset.link='boundary-'+count
  byId('delegate').textContent=decision+'。'
  byId('retain').textContent=owner+'。'
  byId('next').textContent=next
@@ -344,9 +428,163 @@ try{await navigator.clipboard.writeText(box.value);ok=true}catch{
 box.focus();box.select();try{ok=document.execCommand('copy')}catch{}
 }
 const msg=ok?'已复制。请粘贴到目标项目的 AI 会话中。':'请选中提示词并手动复制。'
-for(const item of document.querySelectorAll('.msg'))item.textContent=msg
+for(const item of document.querySelectorAll('#start .msg,#prompt .msg'))item.textContent=msg
 if(!ok)box.scrollIntoView({block:'center'})
 })
 }
+
+const {scenarios,modes:profiles}=%%QUIZ%%
+const answers=[]
+const quizBody=byId('quiz-body')
+const outcome=byId('quiz-result')
+const forward=byId('forward')
+const modeTitle=i=>i<5?stages[i][0]:profiles[i][0]
+let step=0
+// Vary the order across questions, keeping it stable on back and restart.
+const order=[[1,3,0,4,2],[4,2,1,0,3],[3,0,4,2,1]]
+function displayStep(index,focus=true){
+ step=index
+ quizBody.hidden=false
+ outcome.hidden=true
+ byId('quiz-progress').textContent='场景 0'+(index+1)+' / 0'+scenarios.length
+ document.querySelectorAll('.steps i').forEach((el,i)=>el.classList.toggle('active',i<=index))
+ const scenario=byId('scenario')
+ scenario.textContent=scenarios[index][0]
+ const choices=byId('choices')
+ choices.replaceChildren()
+ for(const value of order[index]){
+  const label=add(choices,'label','','choice')
+  const radio=add(label,'input')
+  radio.type='radio'
+  radio.name='choice'
+  radio.value=String(value)
+  radio.checked=answers[index]===value
+  radio.onchange=()=>{answers[index]=value;forward.disabled=false}
+  add(label,'span',scenarios[index][value+1])
+ }
+ byId('back').disabled=index===0
+ forward.disabled=answers[index]===undefined
+ forward.textContent=index===scenarios.length-1?'看我的协作方式':'下一题 →'
+ if(focus){
+  scenario.focus({preventScroll:true})
+  quizBody.scrollIntoView({block:'start'})
+ }
+}
+function showProfile(el,i,shared){
+ el.replaceChildren()
+ el.hidden=false
+ add(el,'span',shared?'朋友分享的协作方式':'我的协作方式','tag')
+ add(el,'h2',modeTitle(i))
+ add(el,'p',profiles[i][1])
+ add(el,'p','下次试试　'+profiles[i][2])
+ if(shared){
+  add(el,'a','我也来试试这三个场景 →').href='#quiz'
+  return
+ }
+ const actions=add(el,'div','','actions')
+ add(actions,'button','分享结果','share').dataset.link='mode-'+(i+1)
+ add(actions,'button','保存图片 ↓').onclick=()=>saveCard(i)
+ add(actions,'button','重新作答').onclick=()=>{answers.length=0;displayStep(0)}
+ add(el,'small','分享只带分工类型和说明。你习惯交给 AI 的事，它能独立完成吗？')
+ add(el,'a',' 去评估授权边界 ↓').href='#assessment'
+ const detail=add(el,'details')
+ add(detail,'summary','回看三次选择和判断依据')
+ const list=add(detail,'ol')
+ answers.forEach((v,j)=>add(list,'li',profiles[v][0]+'　'+scenarios[j][v+1]))
+ add(detail,'p','两次以上选择同一种问法，就用它概括本次分工。三次都不同，说明你会随场景切换。')
+ add(detail,'button','修改选择').onclick=()=>displayStep(0)
+ outcome.focus({preventScroll:true})
+ outcome.scrollIntoView({block:'start'})
+}
+byId('back').onclick=()=>displayStep(step-1)
+forward.onclick=()=>{
+ if(step<scenarios.length-1)return displayStep(step+1)
+ const repeated=answers.find(v=>answers.indexOf(v)!==answers.lastIndexOf(v))
+ quizBody.hidden=true
+ showProfile(outcome,repeated??5,false)
+}
+displayStep(0,false)
+
+const publicUrl=document.querySelector('link[rel=canonical]').href
+function saveCard(i){
+ const canvas=document.createElement('canvas')
+ canvas.width=1080
+ canvas.height=1080
+ const ctx=canvas.getContext('2d')
+ const text=(s,y,size,color,weight=500)=>{
+  ctx.font=weight+' '+size+'px system-ui,"Microsoft YaHei",sans-serif'
+  ctx.fillStyle=color
+  ctx.fillText(s,78,y,924)
+ }
+ ctx.fillStyle='#0b3732'
+ ctx.fillRect(0,0,1080,1080)
+ text('AI PROJECT PLAYBOOK     /     和 AI 一起做项目',112,32,'#a4edca',700)
+ text('我的协作方式',270,44,'#fffbed')
+ text(modeTitle(i),395,94,'#ffce69',800)
+ text(profiles[i][1],490,39,'#fffbed')
+ const colors=['#a4edca','#75d9ac','#49bd97','#28a785','#148971']
+ colors.forEach((color,j)=>{
+  ctx.fillStyle=i===j||i===5?color:'#335854'
+  ctx.fillRect(78+j*187,603-j*14,174,18+j*14)
+  textAtStep(profiles[j][0],j)
+ })
+ function textAtStep(name,j){
+  ctx.fillStyle=i===j||i===5?'#ffdf98':'#b0c9c4'
+  ctx.font='600 29px system-ui,"Microsoft YaHei",sans-serif'
+  ctx.fillText(name,120+j*187,675)
+ }
+ text('下次试试',795,33,'#a4edca',700)
+ text(profiles[i][2],863,34,'#fffbed')
+ text('你会怎么跟 AI 说？　'+publicUrl.slice(8)+'#quiz',996,28,'#ddf0e5')
+ const link=document.createElement('a')
+ link.download='ai-playbook-'+(i+1)+'.png'
+ link.href=canvas.toDataURL()
+ link.click()
+}
+
+// Only public anchors and coarse conclusions travel in links. Never forward the current URL.
+let noticeTimer
+document.querySelector('main').addEventListener('click',async event=>{
+ const button=event.target.closest('button[data-link]')
+ if(!button)return
+ const id=button.dataset.link
+ const url=publicUrl+(id?'#'+id:'')
+ const title=id.startsWith('mode-')?'我的 AI 协作方式 · '+modeTitle(Number(id.slice(5))-1):'我和 AI 做产品的五个阶段'
+ if(navigator.share){
+  try{await navigator.share({title,url});return}
+  catch(error){if(error.name==='AbortError')return}
+ }
+ try{
+  await navigator.clipboard.writeText(url)
+  const msg=byId('share-notice')
+  msg.textContent='已复制分享链接'
+  clearTimeout(noticeTimer)
+  noticeTimer=setTimeout(()=>msg.textContent='',2600)
+ }catch{
+  byId('share-url').value=url
+  byId('share-dialog').showModal()
+  byId('share-url').select()
+ }
+})
+function openShared(){
+ const shared=byId('shared')
+ const match=/^#(mode-[1-6]|boundary-[1-5])$/.exec(location.hash)
+ shared.hidden=!match
+ if(!match)return
+ const i=Number(match[1].slice(-1))-1
+ if(match[1].startsWith('mode-'))showProfile(shared,i,true)
+ else{
+  shared.replaceChildren()
+  const [title,,decision,owner]=stages[i]
+  add(shared,'span','朋友分享的分工建议 · 仅供参考','tag')
+  add(shared,'h2',title)
+  add(shared,'p','交给 AI　'+decision+'。')
+  add(shared,'p','自己把关　'+owner+'。')
+  add(shared,'a','用自己的任务评估授权边界 →').href='#assessment'
+ }
+ shared.scrollIntoView({block:'start'})
+}
+window.addEventListener('hashchange',openShared)
+openShared()
 </script>
 </html>

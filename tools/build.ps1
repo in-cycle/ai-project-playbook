@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $files = @(
-    'README.md', 'LICENSE', 'example.md', 'assessment.md', 'self-review.md', 'quick-start.md', 'five-stages.md', 'five-stages.png',
+    'README.md', 'LICENSE', 'example.md', 'assessment.md', 'collaboration.md', 'self-review.md', 'quick-start.md', 'five-stages.md', 'five-stages.png',
     'starter/AGENTS.md', 'starter/docs/knowledge/README.md', 'starter/docs/knowledge/backlog.md',
     'starter/docs/knowledge/decisions.md', 'starter/docs/knowledge/interaction.md'
 )
@@ -27,6 +27,14 @@ $assessmentData = [ordered]@{
     probes = @(Read-GuideTable $assessment '五种值得试的追问' 5 3)
 }
 $review = @(Read-GuideTable (Read-ProjectText 'self-review.md') '方案提出前的七问' 7 3)
+$quiz = Read-ProjectText 'collaboration.md'
+$quizData = [ordered]@{
+    scenarios = @(Read-GuideTable $quiz '三个场景' 3 6)
+    modes = @(Read-GuideTable $quiz '如何读结果' 6 3)
+}
+for ($i = 0; $i -lt 5; $i++) {
+    if (!$assessmentData.stages[$i][0].EndsWith($quizData.modes[$i][0])) { throw "Check quiz stage $i" }
+}
 $rule = [regex]::Match((Read-ProjectText 'starter/AGENTS.md'), '(?ms)^## 提出方案前先自审\n.*?(?=^## |\z)').Value.Trim()
 $setup = Read-ProjectText 'quick-start.md'
 for ($i = 0; $i -lt $review.Count; $i++) {
@@ -73,9 +81,10 @@ try {
 } finally { $memory.Dispose() }
 
 $html = Read-ProjectText 'tools/guide.template.html'
-foreach ($key in @('PROMPT','ZIP','POSTER','LICENSE','ASSESSMENT','REVIEW','RULE')) {
+foreach ($key in @('PROMPT','ZIP','POSTER','LICENSE','ASSESSMENT','REVIEW','RULE','QUIZ')) {
     if (!$html.Contains("%%$key%%")) { throw "Missing $key placeholder" }
 }
+$html = $html.Replace('%%QUIZ%%', (ConvertTo-Json -InputObject $quizData -Depth 5 -Compress -EscapeHandling EscapeHtml))
 $html = $html.Replace('%%REVIEW%%', $reviewJson).Replace('%%RULE%%', [Net.WebUtility]::HtmlEncode($rule))
 $html = $html.Replace('%%ASSESSMENT%%', $json).Replace('%%PROMPT%%', $prompt).Replace('%%POSTER%%', $image).Replace('%%ZIP%%', $zip).Replace('%%LICENSE%%', $license)
 [IO.File]::WriteAllText((Join-Path $root 'guide.html'), $html)

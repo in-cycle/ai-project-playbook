@@ -1,6 +1,6 @@
 # 和 AI 一起做项目
 
-**AI Project Playbook** · [在线互动手册](https://in-cycle.github.io/ai-project-playbook/) · [五阶段文章](five-stages.md) · [AI 能力评估与授权边界](assessment.md) · [方案自审七问](self-review.md) · [初始化提示词](quick-start.md) · [协作模板](starter/AGENTS.md) · [分享长图](five-stages.png)
+**AI Project Playbook** · [在线互动手册](https://in-cycle.github.io/ai-project-playbook/) · [三题协作自测](https://in-cycle.github.io/ai-project-playbook/#quiz) · [五阶段文章](five-stages.md) · [AI 能力评估与授权边界](assessment.md) · [方案自审七问](self-review.md) · [初始化提示词](quick-start.md) · [协作模板](starter/AGENTS.md) · [分享长图](five-stages.png)
 
 一开始，我说「把按钮移到右边」。后来，我问「我们的运营团队只有几个人，怎么支撑未来的业务？」从这五句话里，你可以挑一句最像自己今天遇到的问题，看看哪些判断适合交给 AI，哪些得自己拿主意。
 
@@ -20,6 +20,14 @@
 
 [看同一件事的五种问法](five-stages.md)
 
+## 你习惯把哪些判断交给 AI？
+
+读书会没座位了，试用用户以为自己被扣款了，账号受限的人找不到申诉入口。遇到这三件事，你会直接告诉 AI 改哪里，还是先请它查查发生了什么？
+
+[做三道场景题](https://in-cycle.github.io/ai-project-playbook/#quiz) · [看题目和判断方法](collaboration.md)
+
+你可以保存一张自己的协作卡片。三次用了三种问法，会得到「随场景切换」。这份结果描述你的习惯。要判断 AI 能独立做到哪一步，还需要下面的能力评估。
+
 ## 这次可以把哪一步交给 AI？
 
 它能做出完整的工单系统，能不能也判断处置台账该不该删？拿一类真实任务，看看哪些判断已经有过独立完成的证据，哪些还要你提醒。
@@ -33,7 +41,7 @@
 [在线试试七问](https://in-cycle.github.io/ai-project-playbook/#self-review) · [看完整案例](self-review.md) · [直接拿走自审规则](starter/AGENTS.md#提出方案前先自审)
 
 <!-- repo-only -->
-想发给朋友？直接分享[在线互动手册](https://in-cycle.github.io/ai-project-playbook/)，就能切换两组例子、评估授权范围、试用方案自审、复制提示词、保存长图和下载模板。也可以下载[离线版](guide.html)，在浏览器中打开。
+想发给朋友？直接分享[在线互动手册](https://in-cycle.github.io/ai-project-playbook/)，或用各节的分享按钮。支持系统分享的浏览器会打开分享菜单，其余可复制链接。自测和能力评估只分享概括的分工结论，不含逐题选择、分数或项目资料。网页不接第三方统计。也可以下载[离线版](guide.html)，在浏览器中打开。
 
 <!-- /repo-only -->
 ## 第一次用，选一种方式
@@ -68,6 +76,8 @@
 
 <!-- repo-only -->
 ## 一起完善这份手册
+
+[互动手册](https://in-cycle.github.io/ai-project-playbook/) · [维护与发布说明](tools/publishing.md)
 
 欢迎通过 Issue 分享一个具体场景，尤其是 AI 理解错了什么、你改变了哪句话、怎么验证结果。请先去掉真实账号、客户信息、内部链接和密钥。
 
