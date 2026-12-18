@@ -1,6 +1,6 @@
 # 和 AI 一起做项目
 
-**AI Project Playbook** · [在线互动手册](https://in-cycle.github.io/ai-project-playbook/) · [五阶段文章](five-stages.md) · [AI 能力评估与授权边界](assessment.md) · [初始化提示词](quick-start.md) · [协作模板](starter/AGENTS.md) · [分享长图](five-stages.png)
+**AI Project Playbook** · [在线互动手册](https://in-cycle.github.io/ai-project-playbook/) · [五阶段文章](five-stages.md) · [AI 能力评估与授权边界](assessment.md) · [方案自审七问](self-review.md) · [初始化提示词](quick-start.md) · [协作模板](starter/AGENTS.md) · [分享长图](five-stages.png)
 
 一开始，我说「把按钮移到右边」。后来，我问「我们的运营团队只有几个人，怎么支撑未来的业务？」从这五句话里，你可以挑一句最像自己今天遇到的问题，看看哪些判断适合交给 AI，哪些得自己拿主意。
 
@@ -26,8 +26,14 @@
 
 [在线做一次评估](https://in-cycle.github.io/ai-project-playbook/#assessment) · [阅读评估方法、五种追问与记录模板](assessment.md)
 
+## 哪些疑问，AI 能先想到？
+
+「用户被限制了，做个免登录申诉系统吧。」在设计页面之前，AI 能不能先查一下，用户被限制的是发言，还是登录？用七个问题检查真实需求、现有办法和最容易推翻建议的反例。明确的小改动仍可以直接做。
+
+[在线试试七问](https://in-cycle.github.io/ai-project-playbook/#self-review) · [看完整案例](self-review.md) · [直接拿走自审规则](starter/AGENTS.md#提出方案前先自审)
+
 <!-- repo-only -->
-想发给朋友？直接分享[在线互动手册](https://in-cycle.github.io/ai-project-playbook/)，就能切换两组例子、评估授权范围、复制提示词、保存长图和下载模板。也可以下载[离线版](guide.html)，在浏览器中打开。
+想发给朋友？直接分享[在线互动手册](https://in-cycle.github.io/ai-project-playbook/)，就能切换两组例子、评估授权范围、试用方案自审、复制提示词、保存长图和下载模板。也可以下载[离线版](guide.html)，在浏览器中打开。
 
 <!-- /repo-only -->
 ## 第一次用，选一种方式
@@ -65,7 +71,7 @@
 
 欢迎通过 Issue 分享一个具体场景，尤其是 AI 理解错了什么、你改变了哪句话、怎么验证结果。请先去掉真实账号、客户信息、内部链接和密钥。
 
-维护互动手册时，修改[网页模板](tools/guide.template.html)，用 PowerShell 7 运行 `pwsh -File tools/build.ps1` 同步生成离线文件 `guide.html` 和网站首页 `docs/index.html`。将两个文件随源文件一起提交到 `main`，GitHub Pages 会从 `docs/` 自动发布。评估区从 [assessment.md](assessment.md) 的三张表生成，修改后请重新构建。修改五阶段示例时，同步核对文章、表格和[长图排版](tools/poster.html)。长图使用 540 像素宽的页面，按 2 倍像素密度截取整页。
+维护互动手册时，修改[网页模板](tools/guide.template.html)，用 PowerShell 7 运行 `pwsh -File tools/build.ps1` 同步生成离线文件 `guide.html` 和网站首页 `docs/index.html`。将两个文件随源文件一起提交到 `main`，GitHub Pages 会从 `docs/` 自动发布。评估区从 [assessment.md](assessment.md) 的三张表生成，自审区使用 [self-review.md](self-review.md) 的案例表和 [AGENTS.md](starter/AGENTS.md) 的自审小节，修改七问时也请同步[初始化提示词](quick-start.md)，然后重新构建。修改五阶段示例时，同步核对文章、表格和[长图排版](tools/poster.html)。长图使用 540 像素宽的页面，按 2 倍像素密度截取整页。
 
 <!-- /repo-only -->
 ## 许可

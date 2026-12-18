@@ -4,10 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>我和 AI 做产品的五个阶段 · 协作手册</title>
-<meta name="description" content="从挪一个按钮到共同规划产品，试试五种问法，评估 AI 的能力与授权边界。可复制初始化提示词，下载 AGENTS.md 和项目知识库模板。">
+<meta name="description" content="从挪一个按钮到共同规划产品，试试五种问法，评估 AI 的能力与授权边界，试用方案自审七问。可复制初始化提示词，下载 AGENTS.md 和项目知识库模板。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="我和 AI 做产品的五个阶段">
-<meta property="og:description" content="用八项证据评估 AI 能独立完成哪些判断，复制适合这次任务的协作约定。">
+<meta property="og:description" content="用八项证据评估 AI 能独立完成哪些判断，用七问提前发现方案里的矛盾。">
 <meta property="og:image" content="https://raw.githubusercontent.com/in-cycle/ai-project-playbook/main/five-stages.png">
 <meta name="theme-color" content="#0b3732">
 <style>
@@ -20,9 +20,38 @@
 .verdict{position:sticky;top:16px;background:#103e38;padding:22px;border-radius:16px;color:#fff}.verdict .tag{color:#a7e6d3}.verdict h3{margin:8px 0;color:#ffdf98;font-size:24px;line-height:1.45}.verdict p{font-size:15px;color:#e5f1ed;line-height:1.65;margin-bottom:12px}.verdict b{color:#fff}.verdict .meter{display:flex;gap:6px;margin:12px 0}.meter i{height:5px;border-radius:5px;flex:1;background:#3d6760}.meter .done{background:#6fdfb5}.verdict .next{border-top:1px solid #487069;padding-top:13px;margin:15px 0 0}.verdict button{background:#ffdf98;border-color:transparent;color:#143f36;width:100%;font-size:15px;margin-top:16px;padding:10px}.verdict button:hover{background:#ffeac0}.verdict small{display:block;color:#b9d8d1;line-height:1.6;font-size:13px}.stop{display:flex;align-items:flex-start;gap:8px;font-size:14px;margin:14px 0 0;cursor:pointer}.stop input{width:17px;height:17px;flex:none;margin:4px 0 0;accent-color:#115c50}.verdict[data-paused=true]{background:#603c25}.verdict[data-paused=true] .tag{color:#fff1cf}.verdict textarea{min-height:145px;background:white;color:#192f31;font-size:14px}.assessment summary{cursor:pointer;font-weight:650;color:#115c50;padding:12px 0}.assessment details{border-bottom:1px solid #c9d0ca;margin-top:8px}.assessment details ol{margin:0 0 18px;padding-left:22px}.assessment li{padding:7px 0}.assessment li small{display:block}.test-links{margin-bottom:20px}.reset{background:transparent;color:#115c50;border:0;text-decoration:underline;text-underline-offset:4px}.assessment .row{margin-bottom:8px}.assessment #progress{font-size:14px;color:#425853}
 @media(max-width:1020px){.criterion{display:block}.ratings{margin-top:8px}.test-layout{grid-template-columns:1.2fr 1fr}}
 @media(max-width:740px){.test-layout{grid-template-columns:1fr;gap:16px}.criteria{padding:0 14px}.verdict{position:static;padding:18px}.assessment{margin-top:28px}.ratings span{padding:8px 4px}.criterion{padding:12px 0}.test-layout>div{min-width:0}.assessment #progress{font-size:13px}.assessment .reset{padding:6px}.verdict h3{font-size:22px}.test-links{font-size:14px}}
+header nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.review-layout{display:grid;grid-template-columns: minmax(185px,26%) 1fr;gap:20px;margin-top:20px}
+#questions{display:grid;gap:5px;align-content:start}
+#questions button{display:flex;align-items:center;gap:14px;text-align:left;background:transparent;color:#34534d;border-color:transparent;padding:10px 14px;font-size:15px}
+#questions button span{font:600 14px system-ui;color:#52756b}
+#questions button:hover{background:#e5ebe3}
+#questions [aria-pressed=true],#questions [aria-pressed=true]:hover{background:#115c50;color:white}
+#questions [aria-pressed=true] span{color:#ffdf98}
+.review-case{background:#fff;border:1px solid #d6ddd6;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.review-case>div{padding:20px clamp(18px,3vw,30px)}
+.review-case h3{text-wrap:balance;line-height:1.55;font-size:20px;margin:6px 0 10px}
+.review-case p{margin:0;font-size:15px}
+.review-answer{background:#e7efe7}
+.review-answer b{display:block;margin-bottom:4px}
+.review-answer details{font-size:15px;border-bottom:0;border-top:1px solid #c8d8ca;margin-top:12px}
+.review-answer summary{padding:10px 0 0}
+.review-answer details p{margin-top:8px}
+.review-actions{margin-top:18px;justify-content:flex-start}
+.review-actions button{padding:10px 16px}
+.review-note{display:block;margin-top:16px}
+@media(max-width:680px){
+.review-layout{grid-template-columns:1fr;gap:12px;margin-top:12px}
+#questions{display:flex;flex-wrap:wrap;gap:6px}
+#questions button{font-size:13px;border-color:#c6d3c8;padding:8px;background:#fff}
+#questions button span{display:none}
+.review-case h3{font-size:18px}
+.review-case>div{padding:16px}
+.review-actions button{width:100%}
+}
 </style>
 <main>
-<header><b><i class="mark"></i>项目知识库与协作约定</b><span class="tag"><a href="#assessment">评估授权边界</a>　<a href="#start">获取协作模板 ↓</a></span></header>
+<header><b><i class="mark"></i>项目知识库与协作约定</b><nav class="tag"><a href="#assessment">评估授权边界</a><a href="#self-review">方案自审七问</a><a href="#start">获取协作模板 ↓</a></nav></header>
 <section class="intro">
 <div><h1>我和 AI 做产品的<span>五个阶段</span></h1>
 <p>我提的问题越来越抽象，AI 能参与的判断越来越多。</p></div>
@@ -101,6 +130,32 @@
 <p>八项都测过，才显示「能独立」的权重合计。阶段按顺序逐项核对，分数只供复盘。以下是这套经验规则里，每一步新增的要求。</p><ol id="gates"></ol>
 <p>评估不会授予实际账号或操作权限。涉及预算、敏感数据、上线和对外承诺，仍由你决定。</p></details>
 <details><summary>还没测过？试试这五种追问</summary><ol id="probes"></ol></details>
+</section>
+<section class="assessment" id="self-review" aria-labelledby="review-title">
+<span class="tag">方案自审 · 七问</span>
+<h2 id="review-title">哪些疑问，AI 能先想到？</h2>
+<p class="lead">「用户受限后要申诉，做一套免登录的邮件系统吧。」<br>假设社区有两名客服，已有站内工单和客服电话。选一问，看看建议会怎么变。</p>
+<div class="review-layout">
+<div id="questions" role="group" aria-label="选择自审问题"></div>
+<div class="review-case">
+<div aria-live="polite" aria-atomic="true">
+<span class="tag" id="question-number"></span>
+<h3 id="question"></h3>
+<p id="case-check"></p>
+</div>
+<div class="review-answer">
+<b>如果用户只是被限制了发言</b>
+<p>他仍能登录。先从限制通知直达已有工单，带上原限制记录。客服继续跟进同一队列。</p>
+<details><summary>深夜无法登录，申诉又快到期了呢？</summary>
+<p>电话要等到早上才有人接，用户可能错过期限。应在登录页提供能记录提交时间的求助入口，后续再核验身份。先确认提交时间能否保留申诉资格。</p></details>
+</div>
+</div>
+</div>
+<div class="row review-actions"><button type="button" id="copy-rule">复制自审七问</button><small>可发给 AI，也可合并到 AGENTS.md。</small></div>
+<span role="status" id="rule-status" class="msg"></span>
+<details id="rule-preview"><summary>查看完整自审规则</summary>
+<textarea readonly aria-label="方案自审规则" id="rule">%%RULE%%</textarea></details>
+<small class="review-note">复盘时问一句，你后来提出的关键质疑，有哪些是 AI 用当时的资料就能发现的？</small>
 </section>
 <section class="hero" id="start">
 <h2>让下一次合作接得上</h2>
@@ -250,6 +305,36 @@ byId('copy-boundary').addEventListener('click',async()=>{
  }
 })
 evaluate()
+
+const review=%%REVIEW%%
+const questions=byId('questions')
+function showQuestion(i){
+ const [label,question,example]=review[i]
+ Array.from(questions.children).forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)))
+ byId('question-number').textContent=(i+1)+' / '+review.length+'　'+label
+ byId('question').textContent=question
+ byId('case-check').textContent=example
+}
+review.forEach(([label],i)=>{
+ const button=add(questions,'button')
+ button.type='button'
+ add(button,'span',String(i+1).padStart(2,'0')).setAttribute('aria-hidden','true')
+ button.append(label)
+ button.addEventListener('click',()=>showQuestion(i))
+})
+showQuestion(0)
+byId('copy-rule').addEventListener('click',async()=>{
+ const rule=byId('rule')
+ try{
+  await navigator.clipboard.writeText(rule.value)
+  byId('rule-status').textContent='已复制七问。合并时请保留项目原有的协作约定。'
+ }catch{
+  byId('rule-preview').open=true
+  rule.focus()
+  rule.select()
+  byId('rule-status').textContent='已选中完整规则，请手动复制。'
+ }
+})
 
 const box=document.querySelector('#prompt textarea')
 for(const button of document.querySelectorAll('.copy')){
