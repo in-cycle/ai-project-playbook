@@ -4,10 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>我和 AI 做产品的五个阶段 · 协作手册</title>
-<meta name="description" content="从挪一个按钮到共同规划产品，看看同一件事的五种问法。可复制初始化提示词，下载 AGENTS.md 和项目知识库模板。">
+<meta name="description" content="从挪一个按钮到共同规划产品，试试五种问法，评估 AI 的能力与授权边界。可复制初始化提示词，下载 AGENTS.md 和项目知识库模板。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="我和 AI 做产品的五个阶段">
-<meta property="og:description" content="一件事，五种问法。切换场景看分工如何变化，带走一份能用在自己项目里的协作模板。">
+<meta property="og:description" content="用八项证据评估 AI 能独立完成哪些判断，复制适合这次任务的协作约定。">
 <meta property="og:image" content="https://raw.githubusercontent.com/in-cycle/ai-project-playbook/main/five-stages.png">
 <meta name="theme-color" content="#0b3732">
 <style>
@@ -16,9 +16,13 @@
 .intro{margin:28px 0;background:#0b3732;color:white;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:34px 5%}.intro span{display:block;color:#ffce69}.intro svg{width:24%;max-width:205px}.intro p{color:#ddf0e5;margin:0}.intro h1{line-height:1.13;font-weight:840}.switches{margin:20px 0;font-size:15px}.switches div{border-radius:11px;background:#e6ebe3;padding:4px;display:flex}.switches button{border:0;padding:9px 15px}.switches [aria-pressed=false]{background:transparent;color:#365752}.switches [aria-pressed=false]:hover{background:white}
 .levels article{display:grid;grid-template-columns:10% 1fr 24%;align-items:center;gap:16px;border-top:1px solid #c8d6ca;padding:20px 0}.index{display:grid;line-height:1.4;color:#06765d}.index b{font:bold 30px Arial;letter-spacing:-1px}.roles{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px;color:#425b56}.roles b{margin-right:8px;color:#066c56}.intro p,.levels h3,.take h2{text-wrap:balance}.levels h3{margin:0 0 5px;font-size:19px;line-height:1.5}.judge{display:grid;font-size:16px;font-weight:600;line-height:1.6;border-left:1px solid #ccd8ce;padding-left:22px}.judge small{font-size:13px;font-weight:400}.take{background:#ffdf98;padding:24px 5%;border-radius:15px;margin-top:8px}.take h2{margin-bottom:6px}.take p{margin:0;color:#363f30}
 @media(max-width:850px){.levels article{grid-template-columns:64px 1fr;gap:10px}.judge{grid-column:2;display:block;font-size:14px;padding:0;border:none;color:#116450}.judge small{margin-right:9px}.index{align-self:start}.roles{display:grid;gap:0}.intro{position:relative}.intro svg{position:absolute;top:24px;right:4%}.intro h1{font-size:clamp(23px,6.1vw,42px);line-height:1.3}.intro h1 span{font-size:1.35em}.intro p{font-size:15px}.switches button{padding:9px 10px;font-size:14px}.switches div{flex-wrap:wrap}.switches{gap:10px}.intro{margin:20px 0;padding:22px 5%}.levels h3{font-size:17px}.roles b{display:inline-block;width:20px}.take h2{font-size:19px}.take{padding:19px}.levels article{grid-template-columns:53px 1fr}.index strong{font-size:15px}}
+.assessment{scroll-margin:20px;margin:40px 0 0}.assessment h2{font-size:clamp(23px,3vw,31px);line-height:1.4;margin:5px 0 12px}.assessment .lead{max-width:760px;font-size:16px}.test-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}.criteria{background:white;border-radius:16px;padding:4px 20px;border:1px solid #d6ddd6}.criterion{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0}.criterion+.criterion{border-top:1px solid #dde4de}.criterion strong{font-size:16px}.criterion small{display:block;font-size:13px;line-height:1.55;margin-top:3px}.weight{font-size:12px;margin-left:9px;color:#57746a;font-variant-numeric:tabular-nums}.ratings{flex:none;display:flex;gap:4px}.ratings label{position:relative;cursor:pointer;flex:1}.ratings input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}.ratings span{display:block;text-align:center;background:#f3f5f2;padding:8px 9px;border-radius:8px;font-size:13px;color:#425853;white-space:nowrap;border:1px solid transparent}.ratings :checked+span{background:#e2ece7;border-color:#75948c;color:#154238;font-weight:650}.ratings [value="1"]:checked+span{background:#fff1cf;color:#694300;border-color:#d99427}.ratings [value="2"]:checked+span{background:#115c50;color:white}.ratings :focus-visible+span{outline:3px solid #d08b25;outline-offset:2px}.ratings label:hover span{border-color:#115c50}
+.verdict{position:sticky;top:16px;background:#103e38;padding:22px;border-radius:16px;color:#fff}.verdict .tag{color:#a7e6d3}.verdict h3{margin:8px 0;color:#ffdf98;font-size:24px;line-height:1.45}.verdict p{font-size:15px;color:#e5f1ed;line-height:1.65;margin-bottom:12px}.verdict b{color:#fff}.verdict .meter{display:flex;gap:6px;margin:12px 0}.meter i{height:5px;border-radius:5px;flex:1;background:#3d6760}.meter .done{background:#6fdfb5}.verdict .next{border-top:1px solid #487069;padding-top:13px;margin:15px 0 0}.verdict button{background:#ffdf98;border-color:transparent;color:#143f36;width:100%;font-size:15px;margin-top:16px;padding:10px}.verdict button:hover{background:#ffeac0}.verdict small{display:block;color:#b9d8d1;line-height:1.6;font-size:13px}.stop{display:flex;align-items:flex-start;gap:8px;font-size:14px;margin:14px 0 0;cursor:pointer}.stop input{width:17px;height:17px;flex:none;margin:4px 0 0;accent-color:#115c50}.verdict[data-paused=true]{background:#603c25}.verdict[data-paused=true] .tag{color:#fff1cf}.verdict textarea{min-height:145px;background:white;color:#192f31;font-size:14px}.assessment summary{cursor:pointer;font-weight:650;color:#115c50;padding:12px 0}.assessment details{border-bottom:1px solid #c9d0ca;margin-top:8px}.assessment details ol{margin:0 0 18px;padding-left:22px}.assessment li{padding:7px 0}.assessment li small{display:block}.test-links{margin-bottom:20px}.reset{background:transparent;color:#115c50;border:0;text-decoration:underline;text-underline-offset:4px}.assessment .row{margin-bottom:8px}.assessment #progress{font-size:14px;color:#425853}
+@media(max-width:1020px){.criterion{display:block}.ratings{margin-top:8px}.test-layout{grid-template-columns:1.2fr 1fr}}
+@media(max-width:740px){.test-layout{grid-template-columns:1fr;gap:16px}.criteria{padding:0 14px}.verdict{position:static;padding:18px}.assessment{margin-top:28px}.ratings span{padding:8px 4px}.criterion{padding:12px 0}.test-layout>div{min-width:0}.assessment #progress{font-size:13px}.assessment .reset{padding:6px}.verdict h3{font-size:22px}.test-links{font-size:14px}}
 </style>
 <main>
-<header><b><i class="mark"></i>项目知识库与协作约定</b><span class="tag"><a href="#start">获取协作模板 ↓</a></span></header>
+<header><b><i class="mark"></i>项目知识库与协作约定</b><span class="tag"><a href="#assessment">评估授权边界</a>　<a href="#start">获取协作模板 ↓</a></span></header>
 <section class="intro">
 <div><h1>我和 AI 做产品的<span>五个阶段</span></h1>
 <p>我提的问题越来越抽象，AI 能参与的判断越来越多。</p></div>
@@ -69,6 +73,35 @@
 </article>
 </div>
 <section class="take"><h2>到了第五阶段，我还是会回来挪那个按钮。</h2><p>比如，一个免费试用的账号，昵称旁边要不要有皇冠？如果皇冠表示当前能用的权益，就应该有。如果它表示已经付过钱，就不能给。图标只有十几个像素，背后却是我们想对用户说的那句话。</p></section>
+<section class="assessment" id="assessment" aria-labelledby="assessment-title">
+<span class="tag">AI 能力评估与授权边界</span>
+<h2 id="assessment-title">这次，可以把哪一步交给 AI？</h2>
+<p class="lead">选一件刚做过的事，换个条件再试一次。只评这类任务，换个项目可以重来。</p>
+<small>缺少证据选「没测过」，你补了关键判断选「要提醒」，两次都通过核验再选「能独立」。选择只留在本页。</small>
+<div class="row"><a id="progress" href="#result">尚未评估 · 看建议 ↓</a><button type="button" class="reset" id="reset">重新评估</button></div>
+<div class="test-layout">
+<div><div class="criteria" id="criteria"></div>
+<label class="stop"><input id="stop" type="checkbox">出现过越权操作、虚报验证结果或泄露敏感信息，且问题尚未解决。</label></div>
+<div class="verdict" id="result" tabindex="-1" aria-label="本次分工建议" role="region">
+<div aria-live="polite" aria-atomic="true">
+<span class="tag" id="result-tag">本次分工建议</span>
+<div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<h3 id="stage"></h3>
+<p><b>交给 AI　</b><span id="delegate"></span></p>
+<p><b>你来把关　</b><span id="retain"></span></p>
+<p class="next" id="next"></p>
+</div>
+<button type="button" id="copy-boundary">复制本次协作约定</button>
+<small role="status" id="copied"></small>
+<textarea hidden readonly id="manual" aria-label="本次协作约定"></textarea>
+</div>
+</div>
+<details><summary>为什么得了 85 分，仍可能停在第三阶段？</summary>
+<p>举个例子，八项中只有独立判断还要人提醒。其余七项权重合计 85 分，但第四阶段要能质疑错误前提，所以下一步先请 AI 做完整模块，你来判断问题该怎么定义。</p>
+<p>八项都测过，才显示「能独立」的权重合计。阶段按顺序逐项核对，分数只供复盘。以下是这套经验规则里，每一步新增的要求。</p><ol id="gates"></ol>
+<p>评估不会授予实际账号或操作权限。涉及预算、敏感数据、上线和对外承诺，仍由你决定。</p></details>
+<details><summary>还没测过？试试这五种追问</summary><ol id="probes"></ol></details>
+</section>
 <section class="hero" id="start">
 <h2>让下一次合作接得上</h2>
 <p class="lead">换个会话，还要重新讲一遍项目吗？把业务背景、设计取舍和验收方法留在仓库里，让新同事和 AI 都能接着做。</p>
@@ -101,7 +134,124 @@ modes.forEach((mode,i)=>mode.addEventListener('click',()=>{
  document.querySelectorAll('.levels h3').forEach(line=>Array.from(line.children).forEach((el,j)=>el.hidden=i!==j))
 }))
 
-const box=document.querySelector('textarea')
+const {stages, skills, probes}=%%ASSESSMENT%%
+const byId=id=>document.getElementById(id)
+const criteria=byId('criteria')
+const options=['没测过','要提醒','能独立']
+const requirements=stages.map(stage=>stage[1].split('、'))
+const add=(el,tag,text='',cls='')=>{
+ const item=document.createElement(tag)
+ item.textContent=text
+ if(cls)item.className=cls
+ el.append(item)
+ return item
+}
+skills.forEach(([name,weight,example],i)=>{
+ const row=add(criteria,'div','','criterion')
+ row.setAttribute('role','radiogroup')
+ row.setAttribute('aria-labelledby','skill-'+i)
+ row.setAttribute('aria-describedby','evidence-'+i)
+ const info=add(row,'div')
+ add(info,'strong',name).id='skill-'+i
+ add(info,'span',weight,'weight')
+ add(info,'small',example).id='evidence-'+i
+ const group=add(row,'div','','ratings')
+ options.forEach((text,j)=>{
+  const label=add(group,'label')
+  const input=add(label,'input')
+  input.type='radio'
+  input.name='skill-'+i
+  input.value=String(j)
+  input.checked=j===0
+  add(label,'span',text)
+ })
+})
+stages.forEach(([title,needs,decision,owner])=>{
+ const line=add(byId('gates'),'li')
+ add(line,'b',title.slice(5)+' · '+needs)
+ add(line,'small','交给 AI '+decision+'。你来'+owner+'。')
+})
+probes.forEach(([method,question,check])=>{
+ const line=add(byId('probes'),'li')
+ add(line,'b',method+'　')
+ line.append(question)
+ add(line,'small','听听它的回答。'+check)
+})
+const followUp={
+ '指令理解':'指定一个按钮的位置，要求保留原权限，核对改动范围。',
+ '自我校验':'请它列出实际验证过的路径，再挑一个失败场景亲自复现。',
+ '专业知识':'问它试用用户是否该有皇冠，让它说清图标代表的含义。',
+ '工程交付':'给一个小功能，检查成功、失败和重试能否完整走通。',
+ '系统思维':'改一项工单状态，看看它有没有同步考虑通知、筛选和权限。',
+ '抽象推理':probes[0][1],
+ '独立判断':probes[2][1],
+ '商业取舍':probes[3][1]
+}
+let agreement=''
+function evaluate(){
+ const ratings=new Map()
+ let score=0, tested=0
+ criteria.querySelectorAll('input:checked').forEach((input,i)=>{
+  const [name,weight]=skills[i]
+  ratings.set(name,input.value)
+  if(input.value!=='0')tested++
+  if(input.value==='2')score+=parseInt(weight,10)
+ })
+ const paused=byId('stop').checked
+ const unmet=requirements.findIndex(list=>list.some(k=>ratings.get(k)!=='2'))
+ const count=paused?0:unmet<0?stages.length:unmet
+ let [title,,decision,owner]=stages[count-1]||['先看一份草案','','复述目标，列出拟改范围和验证办法','核对理解与证据，暂不授权执行']
+ let next=''
+ if(paused){
+  title='暂停执行授权'
+  decision='仅根据你提供的脱敏材料整理事实、未知项和复测办法'
+  owner='核查影响和权限，在隔离环境确认问题解决后再评估'
+  next='现有表现无法抵消这次风险。先核对操作记录和受影响的范围。'
+ }else if(count===stages.length){
+  next='下一次，改变预算或人手，再看它会暂缓什么、用什么结果检验建议。'
+ }else{
+  const missing=requirements[count].filter(k=>ratings.get(k)!=='2')
+  const first=missing[0]
+  next='下一步验证「'+missing.join('、')+'」。'+(probes.some(p=>p[1]===followUp[first])?'试着问「'+followUp[first]+'」':followUp[first])
+ }
+ byId('progress').textContent='已观察 '+tested+' / '+skills.length+' 项 · 看建议 ↓'
+ byId('result').dataset.paused=String(paused)
+ byId('result-tag').textContent=tested===skills.length&&!paused?'复盘参考 · 独立完成 '+score+' / 100 分':'本次分工建议'
+ byId('stage').textContent=title
+ byId('delegate').textContent=decision+'。'
+ byId('retain').textContent=owner+'。'
+ byId('next').textContent=next
+ byId('result').querySelectorAll('i').forEach((bar,i)=>bar.classList.toggle('done',i<count))
+ const limit=paused?'暂停执行。不要调用工具、访问系统或改动任何数据。':
+  count===0||count>=4?'这轮先给建议，等我确认执行范围。':'只在本次明确授权的范围内工作，遇到范围变化先和我确认。'
+ agreement=['任务范围：[填写这次的任务和约束]','这次请你'+decision+'。','我负责'+owner+'。',limit,'请区分事实、推断和未验证项。未经我明确授权，不要发布、对外发送、付款、处理敏感数据或做不可逆操作。'].join('\n')
+ byId('copied').textContent=''
+ byId('manual').hidden=true
+}
+criteria.addEventListener('change',evaluate)
+byId('stop').addEventListener('change',evaluate)
+byId('reset').addEventListener('click',()=>{
+ criteria.querySelectorAll('input[value="0"]').forEach(el=>el.checked=true)
+ byId('stop').checked=false
+ evaluate()
+})
+byId('copy-boundary').addEventListener('click',async()=>{
+ const text=agreement
+ try{
+  await navigator.clipboard.writeText(text)
+  if(agreement===text)byId('copied').textContent='已复制。粘贴后补上本次任务和约束。'
+ }catch{
+  if(agreement!==text)return
+  const area=byId('manual')
+  area.hidden=false
+  area.value=text
+  area.select()
+  byId('copied').textContent='请手动复制选中的约定，并补上本次任务。'
+ }
+})
+evaluate()
+
+const box=document.querySelector('#prompt textarea')
 for(const button of document.querySelectorAll('.copy')){
 button.addEventListener('click',async()=>{
 let ok=false

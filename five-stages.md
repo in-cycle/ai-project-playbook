@@ -54,6 +54,12 @@
 
 **我愿意让 AI 多想一步，也愿意自己把这一步里的某个细节再想一遍。**
 
+## 那我怎么知道，它能接住哪一步？
+
+我会拿一件做过的事，故意换掉一个条件。比如先让 AI 设计申诉流程，再告诉它「受限用户其实能登录」。如果它仍然只想把邮件表单做得更完整，下一次我就会自己把问题定义清楚，再让它负责实现。
+
+[继续读《AI 能力评估与授权边界》](assessment.md) · [在线做一次评估](https://in-cycle.github.io/ai-project-playbook/#assessment)
+
 ---
 
 想让下次讨论接得上，可以把「皇冠表示当前权益」写进[决策记录](starter/docs/knowledge/decisions.md)，把「试用中也显示皇冠」写成[交互案例](starter/docs/knowledge/interaction.md)。[拿走整套协作模板](README.md)。
