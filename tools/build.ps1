@@ -91,6 +91,10 @@ $html = $html.Replace('%%ASSESSMENT%%', $json).Replace('%%PROMPT%%', $prompt).Re
 $pages = [IO.Directory]::CreateDirectory((Join-Path $root 'docs'))
 # Keep the public site's verification tag out of the portable guide and starter kit.
 $verification = '<meta name="google-site-verification" content="0TpgiUwsYyvt5ZH1to2mGDwG7CP5A9rlmcRdo7G4jN0" />'
-$online = $html.Replace('<title>', "$verification`n<title>")
+$online = $html.Replace('<head>', "<head>`n$verification")
+$head = [regex]::Match($online, '(?s)<head>(.*?)</head>\s*<body>')
+if (!$head.Success -or ($verification -and !$head.Groups[1].Value.Contains($verification))) {
+    throw 'The published page must have an explicit head containing the configured verification tag.'
+}
 [IO.File]::WriteAllText((Join-Path $pages.FullName 'index.html'), $online)
 Write-Output 'Built guide.html and docs/index.html'

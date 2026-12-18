@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -116,6 +117,8 @@ dialog input{width:100%;padding:10px;margin:12px 0 18px;font:inherit}
  .outcome .actions{gap:8px}
 }
 </style>
+</head>
+<body>
 <main>
 <header><b><i class="mark"></i>和 AI 一起做项目</b><nav class="tag"><a href="#quiz">协作自测</a><a href="#assessment">授权评估</a><a href="#self-review">自审七问</a><a href="#start">协作模板</a></nav><button class="share" data-link="">分享手册</button></header>
 <aside id="shared" class="outcome" hidden></aside>
@@ -587,4 +590,5 @@ function openShared(){
 window.addEventListener('hashchange',openShared)
 openShared()
 </script>
+</body>
 </html>
